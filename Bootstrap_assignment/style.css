@@ -1,0 +1,7 @@
+:root {
+  --bg-gray: #191919;
+
+}
+body{
+
+background-color: var(--bg-gray) !important;

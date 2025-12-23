@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers - Nexus Bank</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="your_styles.css"> <style>
+        /* Embed your provided CSS here for a standalone example */
+        :root{
+            --bg: #0d0d0d;
+            --panel: #141414;
+            --panel-2: #1a1a1a;
+            --muted: #b3b3b3;
+            --accent: #C7FF00; /* exact neon */
+            --accent-2: #B7EE00;
+            --text: #F1F1F1;
+        }
+
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family:'Poppins',sans-serif;
+            background:var(--bg);
+            color:var(--text);
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        /* NAV */
+        .nav--glass{
+            background: rgba(10,10,10,0.6);
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            backdrop-filter: blur(6px);
+        }
+        .brand-mark{
+            width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+            background:linear-gradient(180deg, #0f0f0f, #131313); color:var(--accent); font-weight:800;
+            box-shadow: 0 8px 28px rgba(199,255,0,0.05);
+        }
+        .brand-text{font-weight:700;color:var(--text);letter-spacing:0.4px}
+
+        /* small login link */
+        .small-link{color:var(--muted) !important}
+
+        /* accent button */
+        .btn-accent{
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            color: #0b0b0b;
+            border-radius: 999px;
+            font-weight:600;
+            border: 0;
+            box-shadow: 0 10px 30px rgba(199,255,0,0.06);
+        }
+        .btn-outline{border:1px solid rgba(255,255,255,0.06); color:var(--text); background:transparent}
+        .btn-outline:hover{background:rgba(255,255,255,0.02)}
+
+        /* HERO */
+        .hero{
+            padding: 120px 0 60px;
+            position: relative;
+            overflow: visible;
+        }
+
+        /* decorative circles */
+        .hero-deco{position:absolute;border-radius:50%;filter:blur(40px);opacity:0.55}
+        .hero-deco.top{width:220px;height:220px;right: -40px;top:-40px;background:radial-gradient(circle at 30% 30%, rgba(199,255,0,0.2), rgba(199,255,0,0.06), transparent)}
+        .hero-deco.mid{width:400px;height:400px;right:-140px;top:80px;background:radial-gradient(circle at 20% 20%, rgba(199,255,0,0.06), rgba(199,255,0,0.01), transparent)}
+
+        /* hero text */
+        .badge-hero{
+            display:inline-block;padding:.35rem .75rem;border-radius:999px;
+            background:rgba(255,255,255,0.02); color:var(--muted); font-weight:600; font-size:.8rem;
+        }
+        .hero-title{
+            font-size:2.8rem;line-height:1.02;margin-top:1rem;font-weight:800;
+        }
+        .accent{color:var(--accent)}
+        .hero-sub{color:var(--muted);max-width:680px}
+
+        /* txn card */
+        .hero-right{position:relative; width:420px; display:flex;flex-direction:column;align-items:flex-end}
+        .txn-card{
+            width: 420px;
+            max-width:100%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border-radius:18px;
+            padding:20px;
+            border:1px solid rgba(255,255,255,0.03);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+        .txn-top{display:flex;align-items:center;justify-content:space-between}
+        .txn-brand{display:flex;gap:12px;align-items:center}
+        .chip{width:36px;height:22px;border-radius:4px;background:linear-gradient(90deg,#fff3,#fff0);opacity:.14}
+        .card-name{font-size:.9rem;color:var(--muted);font-weight:600}
+        .txn-icon{color:var(--muted)}
+        .txn-balance .label{font-size:.85rem;color:var(--muted)}
+        .txn-balance .amount{font-size:1.6rem;font-weight:700;margin-top:6px}
+        .txn-footer .small{color:var(--muted);font-weight:600}
+
+        /* supported pill */
+        .supported-pill{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02);color:var(--muted)}
+        .supported-pill .pill-icons span{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,0.45);color:var(--accent);font-weight:700}
+
+        /* SECTIONS */
+        .section{padding: 60px 0}
+        .section--panel{background: linear-gradient(180deg, rgba(255,255,255,0.005), transparent); border-top:1px solid rgba(255,255,255,0.02)}
+
+        .section-title{font-size:1.6rem;font-weight:700;color:var(--text);margin-bottom:6px}
+        .section-title::after{content:"";display:block;width:60px;height:4px;background:var(--accent);border-radius:3px;margin:8px auto 0}
+
+        /* panel cards */
+        .panel-card{background:var(--panel); border-radius:14px; border:1px solid rgba(255,255,255,0.03)}
+        .icon-lg{font-size:34px}
+
+        /* small cards */
+        .small-card{background:var(--panel);border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+        /* feature & test cards */
+        .feature, .test-card{background:var(--panel);border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+        /* FAQ (Bootstrap overrides) */
+        .accordion-button{background:transparent;color:var(--text);border-radius:8px}
+        .accordion-button:not(.collapsed){color:var(--accent);background:rgba(199,255,0,0.03)}
+        .accordion-body{background:var(--panel-2);color:var(--muted);border-radius:0 0 8px 8px}
+
+        /* CTA */
+        .cta{padding:30px;border-radius:12px;border:1px solid rgba(199,255,0,0.06);background:linear-gradient(90deg, rgba(199,255,0,0.02), rgba(255,255,255,0.01))}
+
+        /* FOOTER */
+        .footer{padding:26px 0;border-top:1px solid rgba(255,255,255,0.02)}
+        .footer .brand-text{color:var(--text);font-weight:700}
+        .footer .small{color:var(--muted)}
+
+        /* tiny helpers */
+        .text-muted{color:var(--muted) !important}
+
+        /* HOVER */
+        .panel-card:hover, .small-card:hover, .feature:hover, .test-card:hover{transform:translateY(-6px); box-shadow:0 18px 50px rgba(0,0,0,0.6)}
+        .btn-accent:hover{transform:translateY(-3px); box-shadow:0 25px 60px rgba(199,255,0,0.08)}
+
+        /* RESPONSIVE */
+        @media (max-width:991.98px){
+            .hero-title{font-size:2.2rem}
+            .hero-deco.top{display:none}
+            .txn-card{width:320px}
+        }
+        @media (max-width:767.98px){
+            .hero{padding-top:100px}
+            .hero-right{display:none}
+            .txn-card{display:none}
+            .btn-lg{padding:.6rem 1.1rem}
+        }
+        /* Additional Global Theme CSS is partially redundant/overwritten by the first block but included for completeness */
+        .text-accent { color: #C7FF00 !important; }
+        .btn-accent:hover { background-color: var(--accent-2); }
+        .btn-outline-accent { border: 1px solid var(--accent); color: var(--accent); background: transparent; transition: all 0.3s;}
+        .btn-outline-accent:hover { background-color: var(--accent); color: #000;}
+        .navbar-nav .nav-link.active { color: #b4ff39 !important; font-weight: 600; }
+
+        /* Career Specific Styles */
+        .job-card-wrapper { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .job-card-wrapper:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(199,255,0,0.05); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg nav--glass fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <span class="brand-mark me-2">NB</span>
+                <span class="brand-text">NexusBank</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Security</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Careers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                </ul>
+                <a href="#" class="btn btn-sm btn-outline me-2 small-link">Log In</a>
+                <a href="#" class="btn btn-sm btn-accent">Open Account</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero text-center">
+            <div class="hero-deco top"></div>
+            <div class="hero-deco mid"></div>
+            <div class="container">
+                <span class="badge-hero mb-3">BUILD THE NEXT GENERATION OF FINANCE</span>
+                <h1 class="hero-title display-2">
+                    Join Our <span class="accent">Growth</span>.<br>
+                    Grow <span class="accent">With Us</span>.
+                </h1>
+                <p class="hero-sub mx-auto mt-4 lead">
+                    We're looking for passionate problem-solvers to innovate in a fast-paced, secure, and future-focused environment.
+                </p>
+                <div class="mt-4">
+                    <a href="#open-roles" class="btn btn-accent btn-lg me-3">View Open Positions</a>
+                    <a href="#" class="btn btn-outline btn-lg">Why Work Here?</a>
+                </div>
+            </div>
+        </div>
+
+        <section id="open-roles" class="section section--panel text-center">
+            <div class="container">
+                <h2 class="section-title">Current Opportunities</h2>
+                <p class="text-muted mb-5">Find the team and role that best matches your passion.</p>
+
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="panel-card job-card-wrapper p-4 text-start h-100">
+                            <div class="icon-lg text-accent mb-3">🛠️</div>
+                            <h5 class="fw-bold">Senior Backend Engineer</h5>
+                            <p class="text-muted small">San Francisco / Remote</p>
+                            <p class="mb-4">Lead development of our core banking APIs and microservices using Go and Rust for extreme performance.</p>
+                            <a href="#" class="small-link fw-bold">View Details &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="panel-card job-card-wrapper p-4 text-start h-100">
+                            <div class="icon-lg text-accent mb-3">🎨</div>
+                            <h5 class="fw-bold">Product UI/UX Designer</h5>
+                            <p class="text-muted small">New York, NY / Hybrid</p>
+                            <p class="mb-4">Design elegant and intuitive experiences across our web and mobile applications, focusing on conversion and usability.</p>
+                            <a href="#" class="small-link fw-bold">View Details &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="panel-card job-card-wrapper p-4 text-start h-100">
+                            <div class="icon-lg text-accent mb-3">🔒</div>
+                            <h5 class="fw-bold">Cyber Security Analyst</h5>
+                            <p class="text-muted small">London, UK / On-site</p>
+                            <p class="mb-4">Monitor and defend against threats, ensuring the highest level of security for all customer data and transactions.</p>
+                            <a href="#" class="small-link fw-bold">View Details &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#" class="btn btn-outline-accent btn-lg mt-5">See All 18 Open Roles</a>
+            </div>
+        </section>
+
+        <section class="section text-center">
+            <div class="container">
+                <div class="cta mx-auto" style="max-width: 800px;">
+                    <h3 class="fw-bold">Can't find the perfect fit?</h3>
+                    <p class="text-muted mb-4">Join our talent network to be the first to hear about new openings that match your profile.</p>
+                    <a href="#" class="btn btn-accent btn-lg">Join Talent Network</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <span class="brand-text me-2">NexusBank</span>
+            <small class="small">&copy; 2024. All rights reserved.</small>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
